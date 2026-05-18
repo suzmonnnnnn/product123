@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+  <meta charset="UTF-8">
+  <title th:text="${product.id == null} ? 'Add Product' : 'Edit Product'">
+    Product Form
+  </title>
+
+  <style>
+    body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #74ebd5, #9face6);
+        height: 100vh;
+        margin: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .card {
+        width: 450px;
+        background: white;
+        padding: 25px;
+        border-radius: 12px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    h2 {
+        text-align: center;
+        margin-bottom: 15px;
+    }
+
+    input, textarea {
+        width: 100%;
+        padding: 10px;
+        margin: 8px 0;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+    }
+
+    button {
+        width: 100%;
+        padding: 10px;
+        background: #6c63ff;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        margin-top: 10px;
+    }
+
+    button:hover {
+        background: #574b90;
+    }
+
+    .back {
+        display: block;
+        text-align: center;
+        margin-top: 10px;
+        text-decoration: none;
+        color: #555;
+    }
+
+    .img-preview {
+        text-align:center;
+        margin-bottom:10px;
+    }
+
+    .img-preview img {
+        width: 120px;
+        height: 120px;
+        object-fit: cover;
+        border-radius: 10px;
+    }
+
+  </style>
+</head>
+
+<body>
+
+<div class="card">
+
+  <!-- TITLE -->
+  <h2 th:text="${product.id == null} ? 'Add Product' : 'Edit Product'"></h2>
+
+  <!-- FORM -->
+  <form th:action="${product.id == null}
+                     ? @{/products/save}
+                     : @{/products/update/{id}(id=${product.id})}"
+        method="post"
+        enctype="multipart/form-data">
+
+    <!-- NAME -->
+    <input type="text"
+           name="name"
+           th:value="${product.name}"
+           placeholder="Product Name"
+           required>
+
+    <!-- PRICE -->
+    <input type="number"
+           name="price"
+           th:value="${product.price}"
+           placeholder="Price"
+           required>
+
+    <!-- STOCK -->
+    <input type="number"
+           name="stock"
+           th:value="${product.stock}"
+           placeholder="Stock"
+           required>
+
+    <!-- DETAILS -->
+    <textarea name="details"
+              placeholder="Product Details"
+              th:text="${product.details}">
+        </textarea>
+
+    <!-- IMAGE PREVIEW (EDIT MODE) -->
+    <div class="img-preview"
+         th:if="${product.imagename != null}">
+
+      <img th:src="@{'/uploads/' + ${product.imagename}}">
+    </div>
+
+    <!-- IMAGE UPLOAD -->
+    <input type="file" name="imageFile">
+
+    <!-- BUTTON -->
+    <button type="submit"
+            th:text="${product.id == null} ? 'Save Product' : 'Update Product'">
+    </button>
+
+  </form>
+
+  <!-- BACK -->
+  <a th:href="@{/products}" class="back">← Back to Products</a>
+
+</div>
+
+</body>
+</html>
